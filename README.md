@@ -40,8 +40,8 @@ The methodology, intermediate results, and final analysis are documented directl
 - Python
 - Jupyter Notebook
 - Sentinel-2 satellite imagery
-- Convolutional Neural Networks for image segmentation
-- Vegetation indices for forest loss analysis
+- CNN for image segmentation
+- NDVI
 
 ---
 
