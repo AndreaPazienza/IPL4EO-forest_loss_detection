@@ -1,56 +1,64 @@
 # Amazon Forest Loss Analysis
 
-This repository contains a project developed for the Image Processing and Learning for Earth Observation course at Technische Universität Berlin. The project focuses on analyzing forest loss in the Amazon region of Brazil using Sentinel-2 satellite imagery and deep learning models.
+Project for the Image Processing and Learning for Earth Observation course at TU Berlin. The project addresses forest loss in the Brazilian Amazon with Sentinel-2 imagery, a segmentation CNN and NDVI change detection, developed in PyTorch Lightning as Jupyter Notebooks. The repository contains the notebooks of the three project tasks.
 
 ---
 
 ## Overview
 
-The goal of this project was to study deforestation patterns in the Brazilian Amazon by combining satellite image processing, convolutional neural networks, and classical vegetation indices. The work is organized into three independent tasks, each implemented and documented in a dedicated Jupyter Notebook.
+The goal of this project was to measure deforestation in São Félix do Xingu (Pará, Brazil) between 2018 and 2024 from Sentinel-2 satellite imagery. The work is organized into three tasks: downloading and visualizing the imagery, fine-tuning a segmentation CNN for forest masks, and evaluating forest loss through bi-temporal change detection.
+
+Fine-tuning a ResNet-18 FCN pretrained on BigEarthNet raised the validation mIoU from 62.8% to 70.4% (74% on the test set), and NDVI differencing measured a forest loss of 5.96% between 2018 and 2024, which was then compared with the CNN masks.
 
 ---
 
 ## Project Structure
 
-- `Task_1.ipynb`: Downloads and prepares Sentinel-2 satellite images for a selected area of the Brazilian Amazon in two different years, building the dataset used in subsequent tasks.
-- `Task_2.ipynb`: Fine-tunes a convolutional neural network for image segmentation to produce binary forest/non-forest masks from the Sentinel-2 imagery.
-- `Task_3.ipynb`: Compares the CNN-predicted masks with masks derived from standard vegetation indices used to detect vegetation loss, analyzing differences between the two approaches.
+- `Tasks/`: Contains the Jupyter Notebooks.
+  - `Task_1.ipynb`: Downloads and visualizes two Sentinel-2 tiles of the study area from the Copernicus archive.
+  - `Task_2.ipynb`: Fine-tunes a pretrained CNN for pixel-wise forest segmentation with PyTorch Lightning.
+  - `Task_3.ipynb`: Quantifies forest loss with NDVI differencing and CNN segmentation differencing, and compares the two methods.
 
 ---
 
-## How to Run the Project
+## How to Run
 
 1. Create and activate a Python environment with Jupyter Notebook or JupyterLab installed.
-2. Install the required dependencies (as specified in the course instructions or at the top of each notebook).
-3. Open the desired notebook (`Task_1.ipynb`, `Task_2.ipynb`, or `Task_3.ipynb`) in Jupyter.
-4. Follow the instructions inside the notebook to download/access the datasets and models, then execute the cells from top to bottom.
-
-At the moment, the dataset and trained models are not included in this repository and will be uploaded at a later time.
+2. Install the dependencies listed in the first cells of each notebook.
+3. Open the notebooks in `Tasks/` in order, since each task uses the outputs of the previous one.
+4. Set your [Copernicus Data Space](https://dataspace.copernicus.eu) credentials in `Task_1.ipynb` to download the imagery, then execute the cells from top to bottom.
 
 ---
 
 ## Documentation
 
-The methodology, intermediate results, and final analysis are documented directly within the three Jupyter Notebooks.
+The methodology, results and analysis are documented directly within the three notebooks.
 
 ---
 
 ## Technologies
 
 - Python
+- PyTorch Lightning
+- Rasterio
 - Jupyter Notebook
-- Sentinel-2 satellite imagery
-- CNN for image segmentation
-- NDVI
+- Sentinel-2
 
 ---
 
 ## License
 
-This project is released under the MIT License.
+This project is released under the [MIT License](LICENSE).
 
 ---
 
 ## Notes
 
-This project was developed as part of a university course on image processing and learning for earth observation. The code and notebooks are provided for educational purposes.
+This project was developed as part of the Image Processing and Learning for Earth Observation course at TU Berlin. The code and notebooks are provided for educational purposes.  
+The fine-tuning dataset and the pretrained model checkpoint provided by the course are not included in this repository.
+
+---
+
+## Acknowledgements
+
+The task descriptions and notebook templates were provided by the course instructors; this repository adds the solutions.
