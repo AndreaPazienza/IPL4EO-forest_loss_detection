@@ -8,7 +8,7 @@ Project for the Image Processing and Learning for Earth Observation course at TU
 
 The goal of this project was to measure deforestation in São Félix do Xingu (Pará, Brazil) between 2018 and 2024 from Sentinel-2 satellite imagery. The work is organized into three tasks: downloading and visualizing the imagery, fine-tuning a segmentation CNN for forest masks and evaluating forest loss through bi-temporal change detection.
 
-Fine-tuning a ResNet-18 FCN pretrained on BigEarthNet raised the validation mIoU from 62.8% to 70.4% (74% on the test set), and NDVI differencing measured a forest loss of 5.96% between 2018 and 2024, which was then compared with the CNN masks.
+Fine-tuning a ResNet-18 FCN pretrained on BigEarthNet raised the validation mIoU from 62.8% to 70.4% (74% on the test set), and NDVI differencing measured a forest loss of 5.96% between 2018 and 2024.
 
 ---
 
